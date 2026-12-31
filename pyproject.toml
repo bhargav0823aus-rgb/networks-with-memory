@@ -1,5 +1,5 @@
 [project]
-name = "networks-with-memory"
+name = "rnn-gru-and-lstm-from-scratch"
 version = "0.1.0"
 description = "RNN, GRU and LSTM cells from scratch, and what each of them can remember"
 requires-python = ">=3.10"

@@ -1,4 +1,4 @@
-# Networks With Memory
+# RNN, GRU and LSTM From Scratch
 
 *The keys that I left on the table ___ missing.* To choose *are* and not *is*, you have to remember *keys* while you read six more words.
 
