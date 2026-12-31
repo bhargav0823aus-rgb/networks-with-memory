@@ -25,8 +25,8 @@ The three memory cells: RNN, GRU and LSTM.
 |---|---|---|---|
 | [`class Recurrent`](../src/memorynets/cells.py#L15) | One class for all three kinds of cell | They share everything except one step | `Rememberer.__init__` in recall.py, `Writer.__init__` in writer.py, `spans` in fade.py |
 | [`.__init__()`](../src/memorynets/cells.py#L16) | Creates the tables and decides how the memory starts | The start turns out to matter more than the kind of cell | runs when you create one |
-| [`.start()`](../src/memorynets/cells.py#L37) | Makes a memory filled with zeros | Every new text has to begin with an empty memory | `.forward()` |
-| [`.step()`](../src/memorynets/cells.py#L41) | Takes in one input and updates the memory | The heart of the project: each cell has its own few lines | `.forward()` |
+| [`.start()`](../src/memorynets/cells.py#L37) | Makes a memory filled with zeros | Every new text has to begin with an empty memory | `.forward()`, `bracket_unit` in fade.py, `feel` in fade.py |
+| [`.step()`](../src/memorynets/cells.py#L41) | Takes in one input and updates the memory | The heart of the project: each cell has its own few lines | `.forward()`, `bracket_unit` in fade.py, `feel` in fade.py |
 | [`.forward()`](../src/memorynets/cells.py#L62) | Reads a whole sequence, step by step | Returns every output and the final memory | runs when you call the object, as in `x(...)` |
 | [`same_parameters()`](../src/memorynets/cells.py#L72) | Finds the memory size that gives each cell the same number of parameters | Makes the comparison fair | `main` in recall.py, `main` in train.py |
 
