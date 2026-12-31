@@ -25,10 +25,10 @@ The three memory cells: RNN, GRU and LSTM.
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`class Recurrent`](../src/memorynets/cells.py#L15) | One class for all three kinds of cell | They share everything except one step | `Rememberer.__init__` in recall.py, `Writer.__init__` in writer.py, `spans` in fade.py |
-| [`.__init__()`](../src/memorynets/cells.py#L16) | Creates the tables and decides how the memory starts | The start turns out to matter more than the kind of cell |  |
-| [`.start()`](../src/memorynets/cells.py#L37) | Makes an empty memory | Every new text begins with it |  |
-| [`.step()`](../src/memorynets/cells.py#L41) | Takes in one input and updates the memory | The heart of the project: each cell has its own few lines |  |
-| [`.forward()`](../src/memorynets/cells.py#L62) | Reads a whole sequence, step by step | Returns every output and the final memory |  |
+| [`.__init__()`](../src/memorynets/cells.py#L16) | Creates the tables and decides how the memory starts | The start turns out to matter more than the kind of cell | runs when you create one |
+| [`.start()`](../src/memorynets/cells.py#L37) | Makes an empty memory | Every new text begins with it | `.forward()` |
+| [`.step()`](../src/memorynets/cells.py#L41) | Takes in one input and updates the memory | The heart of the project: each cell has its own few lines | `.forward()` |
+| [`.forward()`](../src/memorynets/cells.py#L62) | Reads a whole sequence, step by step | Returns every output and the final memory | runs when you call the object, as in `x(...)` |
 | [`same_parameters()`](../src/memorynets/cells.py#L72) | Finds the memory size that gives each cell the same number of parameters | Makes the comparison fair | `main` in recall.py, `main` in train.py |
 
 ## writer.py
@@ -38,8 +38,8 @@ A model that writes one letter at a time.
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`class Writer`](../src/memorynets/writer.py#L15) | Letter vectors, a memory cell and an output table | The same around every kind of cell | `bracket_unit` in fade.py, `main` in train.py |
-| [`.__init__()`](../src/memorynets/writer.py#L16) | Creates the parts | You choose the kind of cell |  |
-| [`.forward()`](../src/memorynets/writer.py#L22) | Scores every possible next letter | Used for training and for writing |  |
+| [`.__init__()`](../src/memorynets/writer.py#L16) | Creates the parts | You choose the kind of cell | runs when you create one |
+| [`.forward()`](../src/memorynets/writer.py#L22) | Scores every possible next letter | Used for training and for writing | runs when you call the object, as in `x(...)` |
 | [`load()`](../src/memorynets/writer.py#L27) | Reads Wikipedia text as numbers | Rare letters share one number | `bracket_unit` in fade.py, `main` in train.py |
 | [`write()`](../src/memorynets/writer.py#L39) | Writes new text, letter by letter | Lets you see what the model has learned | `main` in train.py |
 
@@ -51,8 +51,8 @@ A pure memory test: what was the first symbol?
 |---|---|---|---|
 | [`make()`](../src/memorynets/recall.py#L15) | Makes sequences whose first symbol must be remembered | The symbols in between are only noise | `main` |
 | [`class Rememberer`](../src/memorynets/recall.py#L20) | A small model for this test | A memory cell with an output table | `main` |
-| [`.__init__()`](../src/memorynets/recall.py#L21) | Creates the cell and the output | You choose the kind and its starting point |  |
-| [`.forward()`](../src/memorynets/recall.py#L26) | Reads the sequence and answers at the end | It has to have kept the first symbol |  |
+| [`.__init__()`](../src/memorynets/recall.py#L21) | Creates the cell and the output | You choose the kind and its starting point | runs when you create one |
+| [`.forward()`](../src/memorynets/recall.py#L26) | Reads the sequence and answers at the end | It has to have kept the first symbol | runs when you call the object, as in `x(...)` |
 | [`main()`](../src/memorynets/recall.py#L30) | Trains with longer and longer waits | Shows where each cell gives up | you, from the command line |
 
 ## fade.py
