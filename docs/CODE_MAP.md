@@ -26,7 +26,7 @@ The three memory cells: RNN, GRU and LSTM.
 |---|---|---|---|
 | [`class Recurrent`](../src/memorynets/cells.py#L15) | One class for all three kinds of cell | They share everything except one step | `Rememberer.__init__` in recall.py, `Writer.__init__` in writer.py, `spans` in fade.py |
 | [`.__init__()`](../src/memorynets/cells.py#L16) | Creates the tables and decides how the memory starts | The start turns out to matter more than the kind of cell | runs when you create one |
-| [`.start()`](../src/memorynets/cells.py#L37) | Makes an empty memory | Every new text begins with it | `.forward()` |
+| [`.start()`](../src/memorynets/cells.py#L37) | Makes a memory filled with zeros | Every new text has to begin with an empty memory | `.forward()` |
 | [`.step()`](../src/memorynets/cells.py#L41) | Takes in one input and updates the memory | The heart of the project: each cell has its own few lines | `.forward()` |
 | [`.forward()`](../src/memorynets/cells.py#L62) | Reads a whole sequence, step by step | Returns every output and the final memory | runs when you call the object, as in `x(...)` |
 | [`same_parameters()`](../src/memorynets/cells.py#L72) | Finds the memory size that gives each cell the same number of parameters | Makes the comparison fair | `main` in recall.py, `main` in train.py |
@@ -38,7 +38,7 @@ A model that writes one letter at a time.
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`class Writer`](../src/memorynets/writer.py#L15) | Letter vectors, a memory cell and an output table | The same around every kind of cell | `bracket_unit` in fade.py, `main` in train.py |
-| [`.__init__()`](../src/memorynets/writer.py#L16) | Creates the parts | You choose the kind of cell | runs when you create one |
+| [`.__init__()`](../src/memorynets/writer.py#L16) | Creates the letter vectors, the memory cell and the output table | You choose the kind of cell. Everything around it stays the same | runs when you create one |
 | [`.forward()`](../src/memorynets/writer.py#L22) | Scores every possible next letter | Used for training and for writing | runs when you call the object, as in `x(...)` |
 | [`load()`](../src/memorynets/writer.py#L27) | Reads Wikipedia text as numbers | Rare letters share one number | `bracket_unit` in fade.py, `main` in train.py |
 | [`write()`](../src/memorynets/writer.py#L39) | Writes new text, letter by letter | Lets you see what the model has learned | `main` in train.py |
@@ -83,7 +83,7 @@ Draws the charts.
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`read()`](../src/memorynets/plots.py#L17) | Loads one results file | A short helper | `main` |
+| [`read()`](../src/memorynets/plots.py#L17) | Loads one results file by its name | The charts combine a dozen of these files | `main` |
 | [`main()`](../src/memorynets/plots.py#L21) | Draws the memory chart and the writing chart | Produces the pictures in the README | you, from the command line |
 
 ## download.py
