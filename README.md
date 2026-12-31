@@ -109,7 +109,7 @@ It has learned to spell, and roughly what a sentence looks like. It means nothin
 
 ![Every file and function](docs/code-map.png)
 
-Each box is a file. Orange boxes are the ones you run, and arrows show which file uses which. **[Read the full guide](docs/CODE_MAP.md)** for what each of the 27 functions, classes and methods does, why it is there, and what uses it.
+**[Read the full guide](docs/CODE_MAP.md)** to see why each of these 27 functions, classes and methods is there, and what uses it. Every name in the guide links to its code.
 
 ## Run it
 
