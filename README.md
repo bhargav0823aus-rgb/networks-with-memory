@@ -1,9 +1,5 @@
 # Networks With Memory
 
-<!-- series -->
-*Project 14 of 20 in my NLP from scratch series. Previous: [Tiny Autograd](https://github.com/bhargav0823aus-rgb/tiny-autograd) · next: [Reading With Filters](https://github.com/bhargav0823aus-rgb/reading-with-filters)*
-<!-- /series -->
-
 *The keys that I left on the table ___ missing.* To choose *are* and not *is*, you have to remember *keys* while you read six more words.
 
 A **recurrent network** does this. It reads one step at a time and carries a memory along. This project builds the three classic kinds from scratch, **RNN**, **GRU** and **LSTM**, then tests how long each one can really remember.
@@ -140,44 +136,3 @@ python -m memorynets.plots            # after running every version
 - Tallec and Ollivier, *Can Recurrent Neural Networks Warp Time?* (2018), for starting the gates open
 - Andrej Karpathy, *The Unreasonable Effectiveness of Recurrent Neural Networks* (2015), for the idea of looking inside
 - WikiText-2, Merity et al. (2016), CC BY-SA 3.0
-
-<!-- series -->
-## The whole series
-
-<details>
-<summary>All 20 projects</summary>
-
-**Text basics**
-
-1. [Cleaning Messy Text](https://github.com/bhargav0823aus-rgb/cleaning-messy-text): tokeniser, sentence splitter, stemmer
-2. [Three Ways to Split Words](https://github.com/bhargav0823aus-rgb/three-ways-to-split-words): BPE, WordPiece, Unigram
-3. [Build a Search Engine](https://github.com/bhargav0823aus-rgb/build-a-search-engine): inverted index, TF-IDF, BM25
-4. [Fix My Spelling](https://github.com/bhargav0823aus-rgb/fix-my-spelling): edit distance, noisy channel
-5. [Predict the Next Word](https://github.com/bhargav0823aus-rgb/predict-the-next-word): n-grams, Kneser-Ney
-
-**Classic machine learning**
-
-6. [Is This Spam?](https://github.com/bhargav0823aus-rgb/is-this-spam): Naive Bayes
-7. [Good Review, Bad Review](https://github.com/bhargav0823aus-rgb/good-review-bad-review): logistic regression
-8. [Name That Word Type](https://github.com/bhargav0823aus-rgb/name-that-word-type): hidden Markov model, Viterbi
-9. [Find the Names](https://github.com/bhargav0823aus-rgb/find-the-names): conditional random field
-10. [How Sentences Fit Together](https://github.com/bhargav0823aus-rgb/how-sentences-fit-together): dependency parser
-11. [What Is This About?](https://github.com/bhargav0823aus-rgb/what-is-this-about): LDA topic model
-12. [The Short Version](https://github.com/bhargav0823aus-rgb/the-short-version): TextRank, ROUGE
-
-**Neural networks**
-
-13. [Tiny Autograd](https://github.com/bhargav0823aus-rgb/tiny-autograd): automatic differentiation
-14. **Networks With Memory**: RNN, GRU, LSTM (you are here)
-15. [Reading With Filters](https://github.com/bhargav0823aus-rgb/reading-with-filters): convolutional network
-16. [Translate With Attention](https://github.com/bhargav0823aus-rgb/translate-with-attention): seq2seq with attention, BLEU
-
-**Modern language models**
-
-17. [BERT in Miniature](https://github.com/bhargav0823aus-rgb/bert-in-miniature): masked language model
-18. [Fine-Tune With Less](https://github.com/bhargav0823aus-rgb/fine-tune-with-less): LoRA
-19. [Choosing the Next Word](https://github.com/bhargav0823aus-rgb/choosing-the-next-word): beam search, top-p, speculative decoding
-20. [Teach by Preference](https://github.com/bhargav0823aus-rgb/teach-by-preference): DPO
-
-</details>
-<!-- /series -->
