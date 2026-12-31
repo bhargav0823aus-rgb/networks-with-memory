@@ -1,0 +1,62 @@
+{
+  "kind": "LSTM",
+  "memory_size": 468,
+  "parameters": 1051076,
+  "seconds": 224,
+  "history": [
+    [
+      150,
+      3.228,
+      3.252
+    ],
+    [
+      300,
+      2.804,
+      2.832
+    ],
+    [
+      450,
+      2.547,
+      2.579
+    ],
+    [
+      600,
+      2.428,
+      2.436
+    ],
+    [
+      750,
+      2.337,
+      2.349
+    ],
+    [
+      900,
+      2.3,
+      2.296
+    ],
+    [
+      1050,
+      2.269,
+      2.264
+    ],
+    [
+      1200,
+      2.24,
+      2.246
+    ],
+    [
+      1350,
+      2.234,
+      2.239
+    ],
+    [
+      1500,
+      2.212,
+      2.237
+    ]
+  ],
+  "test_bits_per_character": 2.2665,
+  "letters": 100,
+  "xz_bits_per_character": 2.304,
+  "sample": " The town of the finish plain of the solk point of the Chineson Wat Perform . During the more land also capted a transferces of controut of massis have as the introcess under the simil . \" March Helley controlution consports were also with a complete where the barrent for a vision , also increased by vocalists ,"
+}

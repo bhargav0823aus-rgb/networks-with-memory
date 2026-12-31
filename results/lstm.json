@@ -1,0 +1,62 @@
+{
+  "kind": "LSTM",
+  "memory_size": 468,
+  "parameters": 1051076,
+  "seconds": 264,
+  "history": [
+    [
+      150,
+      3.181,
+      3.214
+    ],
+    [
+      300,
+      2.718,
+      2.739
+    ],
+    [
+      450,
+      2.49,
+      2.528
+    ],
+    [
+      600,
+      2.406,
+      2.409
+    ],
+    [
+      750,
+      2.326,
+      2.333
+    ],
+    [
+      900,
+      2.284,
+      2.286
+    ],
+    [
+      1050,
+      2.258,
+      2.259
+    ],
+    [
+      1200,
+      2.228,
+      2.241
+    ],
+    [
+      1350,
+      2.22,
+      2.234
+    ],
+    [
+      1500,
+      2.204,
+      2.232
+    ]
+  ],
+  "test_bits_per_character": 2.259,
+  "letters": 100,
+  "xz_bits_per_character": 2.304,
+  "sample": " The town of the finish program , series , and a sharts , Rass , at her find as his leakents to the matches the storm rescusions to be officers . And relitical chriction . Jordan . The care , the company and cuncret of powered the studio of the history , and \" Bury was levelvision , also increased a latter , and"
+}

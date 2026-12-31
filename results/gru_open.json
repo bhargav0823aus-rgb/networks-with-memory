@@ -1,0 +1,62 @@
+{
+  "kind": "GRU",
+  "memory_size": 545,
+  "parameters": 1058350,
+  "seconds": 242,
+  "history": [
+    [
+      150,
+      3.112,
+      3.131
+    ],
+    [
+      300,
+      2.646,
+      2.676
+    ],
+    [
+      450,
+      2.446,
+      2.492
+    ],
+    [
+      600,
+      2.387,
+      2.394
+    ],
+    [
+      750,
+      2.314,
+      2.334
+    ],
+    [
+      900,
+      2.28,
+      2.29
+    ],
+    [
+      1050,
+      2.266,
+      2.262
+    ],
+    [
+      1200,
+      2.225,
+      2.244
+    ],
+    [
+      1350,
+      2.221,
+      2.234
+    ],
+    [
+      1500,
+      2.19,
+      2.231
+    ]
+  ],
+  "test_bits_per_character": 2.2649,
+  "letters": 100,
+  "xz_bits_per_character": 2.304,
+  "sample": " The town of the finish player and end by part of the septed by Water . The east of the territor of the chited a transfer of the time , and massir have as the introcume the common . The Battalion Monts of Cross , Mecosaure Edmerformade . As a stole in her second in the epessed in Omposity of Cholous . According "
+}

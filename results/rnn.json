@@ -1,0 +1,62 @@
+{
+  "kind": "RNN",
+  "memory_size": 968,
+  "parameters": 1103244,
+  "seconds": 92,
+  "history": [
+    [
+      150,
+      3.439,
+      3.552
+    ],
+    [
+      300,
+      2.985,
+      3.041
+    ],
+    [
+      450,
+      2.751,
+      2.8
+    ],
+    [
+      600,
+      2.573,
+      2.6
+    ],
+    [
+      750,
+      2.46,
+      2.493
+    ],
+    [
+      900,
+      2.413,
+      2.422
+    ],
+    [
+      1050,
+      2.359,
+      2.381
+    ],
+    [
+      1200,
+      2.336,
+      2.354
+    ],
+    [
+      1350,
+      2.326,
+      2.341
+    ],
+    [
+      1500,
+      2.3,
+      2.337
+    ]
+  ],
+  "test_bits_per_character": 2.351,
+  "letters": 100,
+  "xz_bits_per_character": 2.304,
+  "sample": " The town of the finish plaise and endible , the third appearance to 1710 died by a leaders , a complete with the mosh and March the collogaces from the story in record under the similar Change of the score of the nolsmist Edied of 12 million of the Kensian promised the place of the Way 1911 . \n Music of the sta"
+}

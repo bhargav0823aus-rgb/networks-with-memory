@@ -1,0 +1,62 @@
+{
+  "kind": "GRU",
+  "memory_size": 545,
+  "parameters": 1058350,
+  "seconds": 278,
+  "history": [
+    [
+      150,
+      3.029,
+      3.053
+    ],
+    [
+      300,
+      2.492,
+      2.522
+    ],
+    [
+      450,
+      2.255,
+      2.307
+    ],
+    [
+      600,
+      2.18,
+      2.206
+    ],
+    [
+      750,
+      2.102,
+      2.138
+    ],
+    [
+      900,
+      2.068,
+      2.092
+    ],
+    [
+      1050,
+      2.048,
+      2.061
+    ],
+    [
+      1200,
+      2.007,
+      2.039
+    ],
+    [
+      1350,
+      1.985,
+      2.028
+    ],
+    [
+      1500,
+      1.957,
+      2.025
+    ]
+  ],
+  "test_bits_per_character": 2.0591,
+  "letters": 100,
+  "xz_bits_per_character": 2.304,
+  "sample": " The town of Herk was produced by the first to Catholic possess stated the work believed to at the south . He was the resave of the battalion soviet views of his record of horses . The cast in August 2011 , the crew of powers for the two of the hostile Ministry , where he suvers the Washington of Canado 's relea"
+}
