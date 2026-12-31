@@ -6,6 +6,23 @@ A **recurrent network** does this. It reads one step at a time and carries a mem
 
 ![Two kinds of memory](images/cells.png)
 
+## Where this is used
+
+Between about 2014 and 2018, nearly everything that worked with language was built on these cells: translation services, speech recognition, and the suggestions on phone keyboards. Transformers have replaced them in most places, for two reasons. A recurrent network has to read one step after another, so it cannot make full use of a graphics card. And its memory has a fixed size, while a transformer can look back at every earlier word.
+
+It is still worth knowing them. They need little memory of their own, so they run well on small devices and on endless streams such as sensor data. And the idea has come back: newer models for very long texts, such as Mamba, carry a memory along again. The problem they have to solve is the one on this page.
+
+**A little history.** Jeffrey Elman's simple recurrent network dates from 1990. Sepp Hochreiter analysed the fading memory in his diploma thesis in 1991, and published the LSTM with Jürgen Schmidhuber in 1997. It took until about 2010 before computers were fast enough to show what it could do.
+
+### The words used on this page
+
+| Term | Meaning |
+|---|---|
+| Memory (hidden state) | the list of numbers that is passed from one step to the next |
+| Gate | a number between 0 (closed) and 1 (open) that is multiplied with something, to let it through or not |
+| Learning signal | the gradient that travels back from a mistake to the steps that caused it |
+| Bits per letter | how many yes-or-no questions are needed on average to guess the next letter |
+
 ## Why memories fade
 
 An RNN rewrites its whole memory at every step. If each step keeps 70% of what was there, very little is left after a while:
@@ -19,6 +36,18 @@ An RNN rewrites its whole memory at every step. If each step keeps 70% of what w
 This hurts twice. The memory fades, and so does the learning signal on its way back. A mistake at the end can no longer teach the network anything about the beginning. This is called the **vanishing gradient** problem.
 
 The LSTM (1997) and the GRU (2014) add **gates**: small switches between 0 and 1 that decide how much to keep. A gate at 0.99 holds on to a memory for a long time.
+
+**See it happen.** Take a memory of a single number. At each step it becomes `tanh(0.5 × input + 0.7 × memory)`. The first input is 1, and everything after that is 0:
+
+| Step | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Memory | 0.46 | 0.31 | 0.22 | 0.15 | 0.10 | 0.07 |
+
+Six steps later, hardly anything is left of the only thing that happened. A gate changes this completely, but only if it is *nearly fully* open:
+
+![What is left of a memory with different gates](images/gates.png)
+
+A gate at 0.9 sounds generous. After 40 steps, it has still lost almost everything.
 
 ## How the code works
 
@@ -45,6 +74,16 @@ h = torch.sigmoid(read) * torch.tanh(cell)
 ```
 
 One test forces the LSTM's gates to "keep everything, write nothing", runs 200 steps, and checks that the memory has not changed at all.
+
+**How to read the GRU, line by line.** Say one unit of the memory holds 0.8, and the network sees an unimportant symbol.
+
+1. The gate `keep` is calculated from the input and the old memory. Suppose it is 0.99.
+2. `new` is a suggestion for a new value, say −0.5.
+3. The result is 0.99 × 0.8 + 0.01 × (−0.5) = **0.787**. The memory has hardly moved.
+
+When something important arrives, `keep` can drop to 0.1. The result is then 0.1 × 0.8 + 0.9 × (−0.5) = −0.37, and the unit holds something new. Each unit decides this for itself at every step.
+
+The `reset` gate has a different job. It decides how much of the old memory is used when the suggestion is made. The LSTM separates these decisions further: one gate for erasing, one for writing, and one for showing the memory to the outside.
 
 ## Test 1: how long can it remember?
 
@@ -75,6 +114,8 @@ keep = torch.log(torch.empty(size).uniform_(1, remember))
 
 Now both of them solve every length.
 
+**Why this formula?** The gate goes through an S-curve, and the S-curve of log(*T*) is *T* / (*T* + 1). With *T* = 99, the gate starts at 0.99 and keeps 99% at each step. So *T* is roughly the number of steps that this unit will remember. The code draws a different *T* for each unit, between 1 and 200. Some units are quick and some are patient, and learning can use whichever it needs.
+
 ## Test 2: writing
 
 Each network reads Wikipedia one letter at a time and guesses the next letter. All of them have about 1.1 million numbers to learn. The score is in **bits per letter**. One bit is a coin toss, so lower is better.
@@ -99,6 +140,18 @@ The GRU's own writing, after about five minutes of training:
 
 It has learned to spell, and roughly what a sentence looks like. It means nothing at all.
 
+### What a bit means
+
+One bit is the answer to one yes-or-no question. The text has 100 different characters. Without any knowledge, it takes 6.6 such questions to find out which one comes next. The GRU needs 2.06. That is as if it had to choose between about 4 equally likely letters each time, and the plain RNN between about 5.
+
+A zip program does something similar. It makes a file smaller by predicting what comes next. So a zip program can serve as a yardstick, and the better networks here predict English better than it does.
+
+### How the training is organised
+
+The text is cut into 256 long strips, which are read side by side, 100 letters at a time. The memory is carried from one piece to the next, so each strip feels like one continuous text. The learning signal, however, only travels back to the beginning of the current piece. Without that limit, the computer would have to remember every step since the start of the book.
+
+Now and then, a learning signal does not fade but explodes. One such accident could ruin the network. So the total length of each step is limited (`clip_grad_norm_`).
+
 ## Where it goes wrong
 
 **A training score that hid a problem.** In my first version, the training score improved steadily, while the score on held-back text jumped around: 7.0 bits at one check and 3.0 at the next. The likely reason: during training, the memory nearly always carried on from the text before. The network hardly ever started from an empty memory, and every check began with one. I now wipe a few memories (3%) at random during training, and since then the two scores have stayed close together.
@@ -122,6 +175,16 @@ python -m memorynets.train GRU        # test 2, about 5 minutes on a laptop GPU
 python -m memorynets.fade
 python -m memorynets.plots            # after running every version
 ```
+
+## Questions you might ask
+
+**Why give all three cells the same number of parameters, and not the same memory size?** A GRU unit needs three times as many numbers as an RNN unit, and an LSTM unit four times. With equal memory sizes, the LSTM would simply be the bigger model. Here the RNN has 968 memory units, the GRU 545 and the LSTM 468, and all have about 1.1 million numbers to learn.
+
+**Why does a rotation help the plain RNN?** Multiplying by a table of random numbers usually shrinks the memory a little at each step. A rotation turns it and leaves its length alone. So at least at the beginning of the training, nothing gets lost.
+
+**GRU or LSTM?** Here the GRU was better at writing, and both were perfect in the memory test once their gates started open. In published comparisons, there is no clear winner either. The GRU is simpler, so it is a good first choice.
+
+**What would come next?** Longer training with several random starts, to see whether the order of the models stays the same.
 
 ## Limits
 
